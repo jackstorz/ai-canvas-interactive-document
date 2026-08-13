@@ -1,0 +1,1417 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Presidential Campaign Whistle-Stop Tour: Operational Blueprint (Fictional Scenario)</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Merriweather:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            /* Light Theme Variables (Default) */
+            --bg-main: #fbfbfd;
+            --bg-surface: #ffffff;
+            --bg-sidebar: #f5f5f7;
+            --text-main: #1d1d1f;
+            --text-muted: #515154;
+            --accent-color: #0066cc;
+            --accent-hover: #004499;
+            --border-color: #d2d2d7;
+            --table-header: #f5f5f7;
+            --table-row-alt: #fbfbfd;
+            --font-size-base: 16px;
+            --line-height-base: 1.65;
+            --letter-spacing: normal;
+            --word-spacing: normal;
+            --max-width-content: 72ch;
+
+            /* Widget Specifics */
+            --widget-shadow: rgba(0, 0, 0, 0.15);
+            --chat-user-bg: #e1f5fe;
+            --chat-ai-bg: #f1f3f4;
+        }
+
+        /* Dark Theme Variables */
+        [data-theme="dark"] {
+            --bg-main: #000000;
+            --bg-surface: #1c1c1e;
+            --bg-sidebar: #121212;
+            --text-main: #f5f5f7;
+            --text-muted: #a1a1a6;
+            --accent-color: #2997ff;
+            --accent-hover: #51a8ff;
+            --border-color: #38383a;
+            --table-header: #2c2c2e;
+            --table-row-alt: #1c1c1e;
+            --widget-shadow: rgba(0, 0, 0, 0.5);
+            --chat-user-bg: #0b4f8c;
+            --chat-ai-bg: #2c2c2e;
+        }
+
+        /* High Contrast Theme Variables */
+        [data-theme="high-contrast"] {
+            --bg-main: #000000;
+            --bg-surface: #000000;
+            --bg-sidebar: #000000;
+            --text-main: #ffffff;
+            --text-muted: #ffff00;
+            --accent-color: #ffff00;
+            --accent-hover: #ffffff;
+            --border-color: #ffffff;
+            --table-header: #333333;
+            --table-row-alt: #000000;
+            --widget-shadow: none;
+            --chat-user-bg: #333333;
+            --chat-ai-bg: #555555;
+        }
+
+        /* Global Reset & Core Layout */
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
+            font-size: var(--font-size-base);
+            line-height: var(--line-height-base);
+            color: var(--text-main);
+            background-color: var(--bg-main);
+            letter-spacing: var(--letter-spacing);
+            word-spacing: var(--word-spacing);
+            transition: background-color 0.2s ease, color 0.2s ease;
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh;
+        }
+
+        /* Accessibility Typography Classes */
+        [data-font="serif"] {
+            font-family: 'Merriweather', Georgia, serif;
+        }
+        [data-font="dyslexic"] {
+            font-family: 'Comic Sans MS', 'Dyslexic-Font', cursive, sans-serif;
+            --letter-spacing: 0.12em;
+            --word-spacing: 0.22em;
+        }
+
+        /* Toolkit / Controls Layout Bar */
+        .accessibility-bar {
+            background-color: var(--bg-surface);
+            border-bottom: 1px solid var(--border-color);
+            padding: 12px 24px;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 16px;
+            align-items: center;
+            justify-content: space-between;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+        }
+
+        .control-group {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .control-label {
+            font-size: 0.85rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            color: var(--text-muted);
+        }
+
+        .btn-control {
+            background-color: var(--bg-main);
+            border: 1px solid var(--border-color);
+            color: var(--text-main);
+            padding: 6px 12px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 0.9rem;
+            font-weight: 500;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            transition: all 0.15s ease;
+        }
+
+        .btn-control:hover, .btn-control:focus {
+            border-color: var(--accent-color);
+            outline: 2px solid var(--accent-color);
+            outline-offset: 1px;
+        }
+
+        .btn-control.active {
+            background-color: var(--accent-color);
+            color: #ffffff !important;
+            border-color: var(--accent-color);
+        }
+
+        /* Main Workspace Splitting */
+        .workspace {
+            display: flex;
+            flex: 1;
+            position: relative;
+        }
+
+        /* Sidebar Directory Navigation */
+        .sidebar {
+            width: 320px;
+            background-color: var(--bg-sidebar);
+            border-right: 1px solid var(--border-color);
+            padding: 24px;
+            overflow-y: auto;
+            position: sticky;
+            top: 65px;
+            height: calc(100vh - 65px);
+        }
+
+        .sidebar-title {
+            font-size: 1rem;
+            font-weight: 700;
+            margin-bottom: 16px;
+            color: var(--text-main);
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            border-bottom: 2px solid var(--border-color);
+            padding-bottom: 8px;
+        }
+
+        .nav-list {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+        }
+
+        .nav-link {
+            display: block;
+            padding: 8px 12px;
+            color: var(--text-muted);
+            text-decoration: none;
+            border-radius: 6px;
+            font-size: 0.95rem;
+            font-weight: 500;
+            transition: all 0.15s ease;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        .nav-link:hover, .nav-link:focus {
+            background-color: var(--bg-surface);
+            color: var(--accent-color);
+        }
+
+        .nav-link.active {
+            background-color: var(--bg-surface);
+            color: var(--accent-color);
+            font-weight: 600;
+            border-left: 4px solid var(--accent-color);
+            border-top-left-radius: 0;
+            border-bottom-left-radius: 0;
+        }
+
+        /* Document Reading Frame */
+        .content-container {
+            flex: 1;
+            padding: 48px 40px;
+            overflow-y: auto;
+            background-color: var(--bg-surface);
+            display: flex;
+            justify-content: center;
+        }
+
+        .document-wrapper {
+            max-width: var(--max-width-content);
+            width: 100%;
+        }
+
+        /* Structured Typography Styles */
+        h1 {
+            font-size: 2.2rem;
+            font-weight: 800;
+            line-height: 1.2;
+            margin-bottom: 12px;
+            color: var(--text-main);
+            border-bottom: 3px solid var(--accent-color);
+            padding-bottom: 16px;
+        }
+
+        .document-subtitle {
+            font-size: 1.2rem;
+            font-weight: 500;
+            color: var(--text-muted);
+            margin-bottom: 40px;
+        }
+
+        h2 {
+            font-size: 1.6rem;
+            font-weight: 700;
+            line-height: 1.3;
+            margin-top: 48px;
+            margin-bottom: 20px;
+            color: var(--text-main);
+            border-bottom: 1px solid var(--border-color);
+            padding-bottom: 8px;
+            scroll-margin-top: 80px;
+        }
+
+        h3 {
+            font-size: 1.25rem;
+            font-weight: 600;
+            line-height: 1.4;
+            margin-top: 28px;
+            margin-bottom: 12px;
+            color: var(--text-main);
+        }
+
+        p {
+            margin-bottom: 20px;
+            text-align: justify;
+        }
+
+        /* Table Components (Accessible & Scannable) */
+        .table-responsive {
+            width: 100%;
+            overflow-x: auto;
+            margin: 24px 0;
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            text-align: left;
+            font-size: 0.95rem;
+        }
+
+        th {
+            background-color: var(--table-header);
+            color: var(--text-main);
+            font-weight: 600;
+            padding: 12px 16px;
+            border-bottom: 2px solid var(--border-color);
+        }
+
+        td {
+            padding: 12px 16px;
+            border-bottom: 1px solid var(--border-color);
+            color: var(--text-main);
+            vertical-align: top;
+        }
+
+        tr:nth-child(even) td {
+            background-color: var(--table-row-alt);
+        }
+
+        /* Custom Bullet/List Layouts */
+        ul, ol {
+            margin-bottom: 24px;
+            padding-left: 24px;
+        }
+
+        li {
+            margin-bottom: 8px;
+        }
+
+        li strong {
+            color: var(--text-main);
+        }
+
+        /* Code/Pre formatting for flowcharts */
+        pre {
+            background-color: var(--table-header);
+            padding: 16px;
+            border-radius: 8px;
+            font-family: monospace;
+            font-size: 0.9rem;
+            overflow-x: auto;
+            margin-bottom: 24px;
+            border: 1px solid var(--border-color);
+            color: var(--text-main);
+        }
+
+        /* Interactive Map/Carousel Styling Block Replacements */
+        .visual-placeholder {
+            background-color: var(--table-header);
+            border: 2px dashed var(--border-color);
+            border-radius: 8px;
+            padding: 24px;
+            text-align: center;
+            margin: 20px 0;
+            color: var(--text-muted);
+            font-size: 0.95rem;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .visual-placeholder svg {
+            width: 32px;
+            height: 32px;
+            fill: var(--text-muted);
+        }
+
+        /* Hyperlink Treatments */
+        a {
+            color: var(--accent-color);
+            text-decoration: underline;
+            font-weight: 500;
+        }
+
+        a:hover, a:focus {
+            color: var(--accent-hover);
+        }
+
+        /* Highlight classes for Search Feature */
+        .search-highlight {
+            background-color: #fff3cd;
+            color: #000000;
+            border-radius: 2px;
+        }
+        [data-theme="dark"] .search-highlight {
+            background-color: #664d03;
+            color: #ffffff;
+        }
+        [data-theme="high-contrast"] .search-highlight {
+            background-color: #ffffff;
+            color: #000000;
+            outline: 2px solid #ffff00;
+        }
+
+        /* Custom Floating Back-to-Top Button */
+        .btn-top {
+            position: fixed;
+            bottom: 90px;
+            right: 24px;
+            background-color: var(--accent-color);
+            color: #ffffff;
+            border: none;
+            width: 44px;
+            height: 44px;
+            border-radius: 50%;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 4px 12px var(--widget-shadow);
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.2s ease;
+            z-index: 999;
+        }
+
+        .btn-top.visible {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        /* Advanced Floating AI & Search Widget Container */
+        .floating-widget-container {
+            position: fixed;
+            bottom: 24px;
+            right: 24px;
+            z-index: 1001;
+            font-family: 'Inter', sans-serif;
+        }
+
+        .widget-trigger-btn {
+            background-color: var(--accent-color);
+            color: #ffffff;
+            border: none;
+            padding: 12px 20px;
+            border-radius: 30px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-weight: 600;
+            box-shadow: 0 4px 16px var(--widget-shadow);
+            transition: all 0.2s ease;
+        }
+
+        .widget-trigger-btn:hover {
+            background-color: var(--accent-hover);
+            transform: translateY(-2px);
+        }
+
+        .widget-window {
+            position: absolute;
+            bottom: 60px;
+            right: 0;
+            width: 360px;
+            height: 480px;
+            background-color: var(--bg-surface);
+            border: 1px solid var(--border-color);
+            border-radius: 16px;
+            box-shadow: 0 8px 32px var(--widget-shadow);
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+            opacity: 0;
+            visibility: hidden;
+            transform: translateY(20px) scale(0.95);
+            transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        .widget-window.open {
+            opacity: 1;
+            visibility: visible;
+            transform: translateY(0) scale(1);
+        }
+
+        .widget-header {
+            background-color: var(--table-header);
+            padding: 12px 16px;
+            border-bottom: 1px solid var(--border-color);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .widget-title {
+            font-size: 0.95rem;
+            font-weight: 700;
+            color: var(--text-main);
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .widget-close-btn {
+            background: none;
+            border: none;
+            color: var(--text-muted);
+            cursor: pointer;
+            font-size: 1.2rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .widget-tabs {
+            display: flex;
+            border-bottom: 1px solid var(--border-color);
+            background-color: var(--bg-sidebar);
+        }
+
+        .widget-tab {
+            flex: 1;
+            background: none;
+            border: none;
+            padding: 10px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            color: var(--text-muted);
+            cursor: pointer;
+            text-align: center;
+            transition: all 0.15s ease;
+        }
+
+        .widget-tab.active {
+            color: var(--accent-color);
+            background-color: var(--bg-surface);
+            border-bottom: 2px solid var(--accent-color);
+        }
+
+        .widget-body {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .widget-panel {
+            display: none;
+            flex-direction: column;
+            height: 100%;
+            overflow-y: auto;
+            padding: 16px;
+        }
+
+        .widget-panel.active {
+            display: flex;
+        }
+
+        /* Search Interface Styling */
+        .search-box-wrapper {
+            display: flex;
+            gap: 8px;
+            margin-bottom: 12px;
+        }
+
+        .widget-input {
+            flex: 1;
+            padding: 10px 12px;
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            background-color: var(--bg-main);
+            color: var(--text-main);
+            font-size: 0.9rem;
+        }
+
+        .widget-input:focus {
+            outline: 2px solid var(--accent-color);
+        }
+
+        .btn-widget-action {
+            background-color: var(--accent-color);
+            color: #ffffff;
+            border: none;
+            padding: 0 16px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 0.9rem;
+            font-weight: 600;
+        }
+
+        .search-results-feedback {
+            font-size: 0.85rem;
+            color: var(--text-muted);
+            margin-top: 4px;
+        }
+
+        /* AI Assistant Interface Styling */
+        .chat-history {
+            flex: 1;
+            overflow-y: auto;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            margin-bottom: 12px;
+            padding-right: 4px;
+        }
+
+        .chat-message {
+            max-width: 85%;
+            padding: 10px 14px;
+            border-radius: 12px;
+            font-size: 0.88rem;
+            line-height: 1.4;
+        }
+
+        .chat-message.user {
+            background-color: var(--chat-user-bg);
+            color: var(--text-main);
+            align-self: flex-end;
+            border-bottom-right-radius: 2px;
+        }
+
+        .chat-message.ai {
+            background-color: var(--chat-ai-bg);
+            color: var(--text-main);
+            align-self: flex-start;
+            border-bottom-left-radius: 2px;
+        }
+
+        .chat-input-wrapper {
+            display: flex;
+            gap: 8px;
+            border-top: 1px solid var(--border-color);
+            padding-top: 12px;
+        }
+
+        /* Custom Notification Alert Box replacement for window.alert */
+        .custom-alert-box {
+            position: fixed;
+            top: 24px;
+            left: 50%;
+            transform: translateX(-50%) translateY(-20px);
+            background-color: var(--bg-surface);
+            border: 2px solid var(--accent-color);
+            padding: 12px 24px;
+            border-radius: 8px;
+            box-shadow: 0 4px 20px var(--widget-shadow);
+            z-index: 2000;
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.3s ease;
+            color: var(--text-main);
+            font-weight: 500;
+        }
+
+        .custom-alert-box.visible {
+            opacity: 1;
+            visibility: visible;
+            transform: translateX(-50%) translateY(0);
+        }
+
+        /* Print Override Layout Configuration */
+        @media print {
+            .accessibility-bar, .sidebar, .btn-top, .floating-widget-container, .custom-alert-box {
+                display: none !important;
+            }
+            body {
+                background: #ffffff !important;
+                color: #000000 !important;
+                font-size: 12pt !important;
+                line-height: 1.5 !important;
+            }
+            .content-container {
+                padding: 0 !important;
+                overflow: visible !important;
+            }
+            .document-wrapper {
+                max-width: 100% !important;
+            }
+            h2 {
+                page-break-before: always;
+            }
+            table, pre {
+                page-break-inside: avoid;
+            }
+            .visual-placeholder {
+                border: 1px solid #000000 !important;
+                page-break-inside: avoid;
+            }
+        }
+
+        /* Responsive Mobile Breaks */
+        @media (max-width: 992px) {
+            .sidebar {
+                display: none;
+            }
+            .accessibility-bar {
+                padding: 12px;
+            }
+            .content-container {
+                padding: 24px 16px;
+            }
+            .widget-window {
+                width: calc(100vw - 48px);
+                right: 0;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Accessible Notification Alert Container -->
+    <div id="appAlert" class="custom-alert-box" role="alert" aria-live="assertive"></div>
+
+    <!-- Accessible Suite Header Control Bar -->
+    <header class="accessibility-bar" aria-label="Reader Configuration Controls">
+        <div class="control-group">
+            <span class="control-label">Contrast Theme</span>
+            <button class="btn-control active" id="theme-light" onclick="setTheme('light')" aria-pressed="true">Light</button>
+            <button class="btn-control" id="theme-dark" onclick="setTheme('dark')" aria-pressed="false">Dark</button>
+            <button class="btn-control" id="theme-hc" onclick="setTheme('high-contrast')" aria-pressed="false">High Contrast</button>
+        </div>
+
+        <div class="control-group">
+            <span class="control-label">Font Style</span>
+            <button class="btn-control active" id="font-sans" onclick="setFont('sans')" aria-pressed="true">Sans</button>
+            <button class="btn-control" id="font-serif" onclick="setFont('serif')" aria-pressed="false">Serif</button>
+            <button class="btn-control" id="font-dys" onclick="setFont('dyslexic')" aria-pressed="false">Dyslexic-Friendly</button>
+        </div>
+
+        <div class="control-group">
+            <span class="control-label">Font Size</span>
+            <button class="btn-control" onclick="adjustFontSize(-1)" aria-label="Decrease font size">A-</button>
+            <button class="btn-control" onclick="adjustFontSize(0)" aria-label="Reset font size">Reset</button>
+            <button class="btn-control" onclick="adjustFontSize(1)" aria-label="Increase font size">A+</button>
+        </div>
+
+        <div class="control-group">
+            <button class="btn-control" onclick="window.print()" style="background-color: var(--accent-color); color: #fff;">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9V2h12v7M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"></path><rect x="6" y="14" width="12" height="8"></rect></svg>
+                Print to PDF
+            </button>
+        </div>
+    </header>
+
+    <!-- Split Screen Reading Layout -->
+    <div class="workspace">
+        <aside class="sidebar" aria-label="Document Sections Directory">
+            <div class="sidebar-title">Blueprint Contents</div>
+            <nav>
+                <ul class="nav-list">
+                    <li><a href="#sec1" class="nav-link active">1. Rolling Infrastructure</a></li>
+                    <li><a href="#sec2" class="nav-link">2. Amtrak Charter Policies</a></li>
+                    <li><a href="#sec3" class="nav-link">3. Advance Team Logistics</a></li>
+                    <li><a href="#sec4" class="nav-link">4. Assembly & Media Management</a></li>
+                    <li><a href="#sec5" class="nav-link">5. Strategic Corridor Plan</a></li>
+                    <li><a href="#sec6" class="nav-link">6. Social Media Copy Deck</a></li>
+                    <li><a href="#sec7" class="nav-link">7. Onboard Press Car Layout</a></li>
+                    <li><a href="#sec8" class="nav-link">8. VIP Tracking Matrix</a></li>
+                    <li><a href="#sec9" class="nav-link">9. Volunteer Briefing Sheet</a></li>
+                    <li><a href="#sec10" class="nav-link">10. Depot Checkpoint Layout</a></li>
+                    <li><a href="#sec11" class="nav-link">11. Policy Town-Hall Q&A</a></li>
+                    <li><a href="#sec12" class="nav-link">12. Checkpoint Asset Procurement</a></li>
+                    <li><a href="#sec13" class="nav-link">13. Crisis Communications</a></li>
+                    <li><a href="#sec14" class="nav-link">14. Onboard Medical Manifest</a></li>
+                    <li><a href="#sec15" class="nav-link">15. Bipartisan Outreach Guide</a></li>
+                    <li><a href="#sec16" class="nav-link">16. Dining Car Manifest</a></li>
+                    <li><a href="#sec17" class="nav-link">17. Regional Media Tracking</a></li>
+                    <li><a href="#sec18" class="nav-link">18. Campaign Compliance & PAC</a></li>
+                    <li><a href="#sec19" class="nav-link">19. Satellite & Network Specs</a></li>
+                    <li><a href="#sec20" class="nav-link">20. Traffic Detouring Blueprint</a></li>
+                    <li><a href="#sec21" class="nav-link">21. Recording Cabin Acoustics</a></li>
+                    <li><a href="#sec22" class="nav-link">22. Workstation Tech Inventory</a></li>
+                    <li><a href="#sec23" class="nav-link">23. Voter Registration Guide</a></li>
+                    <li><a href="#sec24" class="nav-link">24. Acoustic Telemetry Calibration</a></li>
+                    <li><a href="#sec25" class="nav-link">25. Sound Permit Tracker</a></li>
+                    <li><a href="#sec26" class="nav-link">26. Wireless Cybersecurity Playbook</a></li>
+                </ul>
+            </nav>
+        </aside>
+
+        <main class="content-container">
+            <article class="document-wrapper" id="blueprint-article">
+                <h1>Presidential Campaign Whistle-Stop Tour</h1>
+                <div class="document-subtitle">Comprehensive Operational Blueprint (Fictional Scenario)</div>
+
+                <!-- Section 1 -->
+                <section id="sec1">
+                    <h2>1. Rolling Infrastructure & Train Customization</h2>
+                    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 16px; margin: 24px 0;">
+                        <div style="border-radius: 8px; overflow: hidden; border: 1px solid var(--border-color);">
+                            <img src="https://images.unsplash.com/photo-1595879171813-a83beb517451?fm=jpg&q=60&w=600&auto=format&fit=crop" alt="Luxury private railcar interior configuration" style="width: 100%; height: 200px; object-fit: cover; display: block;">
+                            <div style="padding: 10px; font-size: 0.85rem; background-color: var(--table-header); color: var(--text-muted);">Consist Option A: Luxury Observation Lounge Layout</div>
+                        </div>
+                        <div style="border-radius: 8px; overflow: hidden; border: 1px solid var(--border-color);">
+                            <img src="https://images.unsplash.com/photo-1649775981348-6c1c073e831f?fm=jpg&q=60&w=600&auto=format&fit=crop" alt="Vintage campaign railcar wood paneling setup" style="width: 100%; height: 200px; object-fit: cover; display: block;">
+                            <div style="padding: 10px; font-size: 0.85rem; background-color: var(--table-header); color: var(--text-muted);">Consist Option B: Staff Lounge and Media Desk Integration</div>
+                        </div>
+                    </div>
+                    <p>To execute a successful whistle-stop tour, a campaign must coordinate specific railcar configurations that serve both as a mobile campaign headquarters and a public stage. In this fictional scenario, the campaign leases a highly specialized, multi-car private consist optimized for modern digital operations and maximum media leverage.</p>
+                    <h3>Essential Railcar Configurations</h3>
+                    <ul>
+                        <li><strong>The Observation Car:</strong> This is the physical anchor of the tour. It features an open rear platform wrapped in patriotic bunting or campaign placards, allowing the candidate to directly address crowds gathered at the depot. This platform serves as the stage for the candidate's closing stump speeches.</li>
+                        <li><strong>Mobile Digital Studio & Press Car:</strong> A designated coach stripped down to provide long tables, workspaces, and high-speed satellite communications tracking systems. This car allows campaign communications teams to edit, cut, and distribute social media clips of the candidate's speeches to national networks in real time.</li>
+                        <li><strong>Staff Lounges & Sleeping Berths:</strong> Modern campaigns utilize multi-car setups to accommodate security details, staff, local dignitaries, and tech teams over multi-day schedules.</li>
+                    </ul>
+                    <h3>Turnkey Charter Providers</h3>
+                    <p>Because coordinating mainline mechanical clearance is highly specialized, campaigns typically partner with dedicated passenger rail contractors: Railexco (Madison, WI), Northern Sky Rail Charters, or Halloway fleet configurations.</p>
+                </section>
+
+                <!-- Section 2 -->
+                <section id="sec2">
+                    <h2>2. Amtrak Charter Policies & Pricing Breakdown</h2>
+                    <p>Mainline political train tours in the United States must comply with strict criteria enforced by Amtrak. Custom campaign charters must operate exclusively on existing Amtrak passenger rail routes, prioritizing continuous multi-stop runs over isolated events to minimize rail asset disruptions. Every private car must undergo a rigorous annual PC-1 inspection to ensure safety compatibility.</p>
+                    <div class="table-responsive">
+                        <table aria-label="Amtrak Movement Baseline Pricing Structure">
+                            <thead>
+                                <tr>
+                                    <th>Fee Component</th>
+                                    <th>Estimated Cost (USD)</th>
+                                    <th>Application Rule</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr><td>Base Mileage Rate</td><td>\$4.72 per mile</td><td>Charged per private car-mile traveled.</td></tr>
+                                <tr><td>Minimum Mileage Move</td><td>\$2,296</td><td>The absolute minimum charge applied per individual movement request.</td></tr>
+                                <tr><td>Switching Move Fee</td><td>\$1,200 per move</td><td>Applied each time a car is physically attached or detached from a train.</td></tr>
+                                <tr><td>Daily Locomotive Charge</td><td>\$2,513 per day</td><td>Standard daily operational cost for auxiliary power units.</td></tr>
+                                <tr><td>Additional Locomotive Fee</td><td>\$7.54 per mile</td><td>Added if the weight of the campaign consist demands extra power engines.</td></tr>
+                                <tr><td>Overnight Parking Fee</td><td>\$75 per night</td><td>Stabling costs when parked overnight on Amtrak facility property.</td></tr>
+                                <tr><td>Sanitary & Septic Services</td><td>\$75 per servicing</td><td>Required waste management clearing flat-rate fee.</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                    <p>Campaign leads submit formal requests to Amtrak’s Manager of Special Movements under guidelines established within the formal <a href="https://amtrak.com" target="_blank">Amtrak Conditions for Movement Document</a>.</p>
+                </section>
+
+                <!-- Section 3 -->
+                <section id="sec3">
+                    <h2>3. Advance Team Logistics & Station Operations</h2>
+                    <p>A train tour operates at an unforgiving pace. Missing a departure window can throw off an entire multi-city schedule, as train paths are tightly locked by dispatchers. The advance team coordinates closely with federal and local protective agencies well ahead of each stop.</p>
+                    <h3>Coordination with Protective Agencies</h3>
+                    <ul>
+                        <li><strong>Joint Field Infrastructure:</strong> Advance teams from the campaign coordinate directly with dignitary-protection field offices and local law enforcement to perform rigorous site surveys assessing staffing and physical equipment needs.</li>
+                        <li><strong>Sightline Review:</strong> Protective personnel map out and review vantage points along the path of the train and around the designated depot platforms as part of standard advance work.</li>
+                        <li><strong>Sterile Platform Zones:</strong> Checkpoints and secure perimeters are established at the station, ensuring that everyone within physical reach of the train has passed screening consistent with standard event security practice.</li>
+                        <li><strong>Overwatch Positioning:</strong> Protective personnel are stationed at elevated overwatch points around the platform as part of routine advance-security practice, coordinating continuously with the on-site incident commander for the duration of the stop.</li>
+                    </ul>
+                    <h3>Operational Advance Timeline</h3>
+                    <p>Advance staff perform physical site checks at each target depot weeks ahead of schedule to study local terrain, exits, and sightlines. Additionally, the campaign briefs all staff on the historic "Two Whistles" rule: when two whistle blasts sound, the train moves immediately; individuals left on the platform are abandoned to prevent downstream rail system cascading delays.</p>
+                    <h3>Logistics Handbook: Emergency Contingency Tracks</h3>
+                    <p><strong>Grade Crossing Obstructions:</strong> In the event of a vehicle or object stalling on the tracks ahead, advance staff must immediately locate the adjacent silver box and utilize the blue-and-white Emergency Notification System (ENS) sign to call the dispatcher directly, reading off the unique six-digit locator code.</p>
+                    <p><strong>Critical On-Board Medical Emergencies:</strong> Under Amtrak operational protocol, affected vehicle consists will be held, offloaded, and secured at the next immediate arriving terminal where local emergency medical services are pre-positioned for immediate transit.</p>
+                </section>
+
+                <!-- Section 4 -->
+                <section id="sec4">
+                    <h2>4. Public Assembly, Safety, and Media Management</h2>
+                    <p>Gathering thousands of people near active railroad property introduces unique security, crowd control, and legal concerns. For the campaign, maximizing the impact of the candidate's stump appearances requires an integrated digital pipeline coupled with flawless crowd safety structures.</p>
+                    <h3>Media Optimization & Distribution Pipeline</h3>
+                    <ul>
+                        <li><strong>Broadcast-Ready Sightlines:</strong> Provide elevated, rock-steady riser platforms for national broadcast television crews positioned to frame the candidate on the rear platform of the observation car with the rally crowd packed directly below them.</li>
+                        <li><strong>Real-Time Social Distribution:</strong> Station a dedicated digital media pool right at the foot of the observation platform. As the candidate delivers remarks, editors inside the media car cut the video and push it to online networks in real time to capture the news cycle while the train is still in motion.</li>
+                    </ul>
+                    <h3>Security and Crowd Management</h3>
+                    <p>Under Federal Railroad Administration regulations (49 CFR Part 222), trains approaching public highway-rail grade crossings must sound horns between 96 and 110 decibels. The sudden noise can startle packed rally crowds; safety marshals must orient the crowd and manage crowd barriers tightly around crossings.</p>
+                </section>
+
+                <!-- Section 5 -->
+                <section id="sec5">
+                    <h2>5. Strategic Battleground Corridor Plan</h2>
+                    <p>To maximize electoral impact, the tour leverages existing passenger rail corridors that run directly through high-stakes swing regions. The campaign executes a three-stage regional deployment utilizing the following routes:</p>
+
+                    <h3>Stage 1: The Southeast Corridor (Amtrak Crescent Route)</h3>
+                    <p>This leg opens the tour in the Southeast, carving through the rapidly evolving Southern battleground belt including Atlanta, GA; Gainesville, GA; Charlotte, NC; and Greensboro, NC.</p>
+                    <p><strong>Day 1 Schedule:</strong> Atlanta Launch (09:00 AM) &rarr; Rail Transit to Gainesville (10:30 AM – 11:25 AM) &rarr; Whistle-Stop Rally &rarr; Long-Haul Transit to Charlotte (01:15 PM – 05:57 PM) &rarr; Evening Broadcast Rally.</p>
+
+                    <h3>Stage 2: The Mid-Atlantic Pivot (Amtrak Pennsylvanian Route)</h3>
+                    <p>This corridor slices directly through the heart of Pennsylvania, capturing working-class exurbs and major metro media hubs: Pittsburgh, Altoona, Harrisburg, Lancaster, and Philadelphia.</p>
+                    <p><strong>Day 3 Schedule:</strong> Pittsburgh Briefing &rarr; Mountain Transit over Horseshoe Curve to Altoona (08:30 AM – 10:59 AM) &rarr; Platform Rally &rarr; Valley Transit to Harrisburg (01:00 PM – 03:52 PM) &rarr; Capital City Depot Rally.</p>
+
+                    <h3>Stage 3: The Industrial Midwest Belt (Amtrak Wolverine Route)</h3>
+                    <p>This final leg tracks through the manufacturing and university corridors crucial for building a strong regional coalition: Detroit, Ann Arbor, Jackson, and Kalamazoo.</p>
+                    <p><strong>Day 5 Schedule:</strong> Detroit Address &rarr; Regional Transit to Ann Arbor (10:30 AM – 11:18 AM) &rarr; Student Mobilization Rally &rarr; Industrial Corridor Transit to Jackson &rarr; Economic Roundtable.</p>
+
+                    <div style="margin: 24px 0; border-radius: 8px; overflow: hidden; border: 1px solid var(--border-color);">
+                        <img src="https://placehold.co/720x360/1c1c1e/ffffff?text=Interactive+Corridor+Map:+Stages+1,+2,+and+3+Track+Vectors" alt="Strategic Whistle-Stop Tour Map Route Vectors" style="width: 100%; height: auto; display: block;">
+                    </div>
+                </section>
+
+                <!-- Section 6 -->
+                <section id="sec6">
+                    <h2>6. Rapid-Response Social Media Copy Deck</h2>
+                    <p>To maximize real-time digital exposure, the on-train communications team utilizes pre-drafted template blocks tailored to the localized economic and legislative themes of each regional corridor leg. (Fictional example copy below.)</p>
+                    <ul>
+                        <li><strong>Leg 1 (X/Threads):</strong> "We just kicked off the whistle-stop tour across the South! Our proposed Clean Energy Jobs Act would help expand clean-energy manufacturing right here in Georgia. We're building a complete domestic supply chain. Next up: North Carolina! 🇺🇸 #WhistleStopTour2026"</li>
+                        <li><strong>Leg 2 (Harrisburg Health Focus):</strong> "With Pennsylvania health insurance plans spiking due to expired tax credits, families living paycheck to paycheck are facing an unsustainable squeeze. We need to lower out-of-pocket costs for working families. 🩺 #LowerCostsNow"</li>
+                    </ul>
+                </section>
+
+                <!-- Section 7 -->
+                <section id="sec7">
+                    <h2>7. Onboard Press Car Layout & Interview Guidelines</h2>
+                    <p>To manage national press pools and integrate local reporters seamlessly without disrupting tight passenger rail slots, the campaign utilizes a specialized Mobile Digital Studio & Press Car configuration split into three distinct acoustic zones:</p>
+                    <ol>
+                        <li><strong>The Digital Press Pool (Front Zone):</strong> Configured with continuous rowed workspaces, high-density charging grids, and dedicated satellite Wi-Fi terminals for national correspondents.</li>
+                        <li><strong>The Broadcast Studio (Center Zone):</strong> A heavily insulated, soundproofed micro-booth designed for tight-angle video capture and uninterrupted live remote broadcast hits.</li>
+                        <li><strong>The Local Media Lounge (Rear Zone):</strong> Reserved specifically for regional journalists who board the train for brief, single-segment transit windows.</li>
+                    </ol>
+                </section>
+
+                <!-- Section 8 -->
+                <section id="sec8">
+                    <h2>8. VIP Passenger Tracking & Endorsement Matrix</h2>
+                    <p>To systematically manage the political capital of regional surrogates, local elected officials, and high-profile community leaders boarding the train at specific stations, the advance team utilizes a unified contact tracking architecture.</p>
+                    <div class="table-responsive">
+                        <table aria-label="Surrogate Endorsement and Logistics Matrix">
+                            <thead>
+                                <tr>
+                                    <th>VIP Profile Details</th>
+                                    <th>Relationship Status</th>
+                                    <th>Logistics & Transit Window</th>
+                                    <th>Endorsement Coordination</th>
+                                    <th>Follow-Up & Compliance</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td><strong>Full Name & Org:</strong> Professional background data.</td>
+                                    <td>Candidate relationship context & tier history.</td>
+                                    <td>Designated pickup and boarding stations.</td>
+                                    <td>Stump appearance validation & platform role.</td>
+                                    <td>Thank-you note tracking & records check.</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </section>
+
+                <!-- Section 9 -->
+                <section id="sec9">
+                    <h2>9. Volunteer Briefing Sheet & Depot Crowd Operations</h2>
+                    <p>Managing large public gatherings on or near active railroad property requires highly disciplined volunteer coordination and clear safety infrastructure. Every public-facing volunteer must wear a dedicated identification piece, using a lightweight, reflective-striped safety vest.</p>
+                    <h3>Perimeter Control & Entry Infrastructure</h3>
+                    <p>Crowd marshals establish a robust perimeter using temporary metal barriers to manage supporter flow and prevent dangerous compression bottlenecks. Entry zones follow a graduated expanding design, maintaining at least one processing lane per 500 expected attendees. Primary, secondary, and emergency exits must be kept completely unobstructed, sized to clear the venue quickly during a critical incident.</p>
+                </section>
+
+                <!-- Section 10 -->
+                <section id="sec10">
+                    <h2>10. Depot Checkpoint Layout & Security Station Blueprint</h2>
+                    <p>To establish perimeter integrity at active rail terminals without disrupting passenger rail slots, the advance team implements a standardized Security Screening Checkpoint (SSCP) terminal layout configuration consisting of a Queuing Zone for threshold protection, a Document Verification Lane, a Passenger Screening Zone with walk-through metal detectors, and an isolated Secondary Screening Enclosure.</p>
+                    <p>All checkpoint infrastructure must explicitly maintain clearances mandated by national building codes to ensure barrier-free movement for disabled attendees, with exit pathways cutting directly through boundaries to facilitate unhindered evacuation. Technical schematics can be cross-referenced via the <a href="https://sskies.org" target="_blank">National Safe Skies Alliance Checkpoint Design Guide</a>.</p>
+                </section>
+
+                <!-- Section 11 -->
+                <section id="sec11">
+                    <h2>11. Policy Team Town-Hall Question & Answer Guide</h2>
+                    <p>Placing a candidate in front of unscripted crowds introduces unpredictable messaging variables. To maintain narrative control, the policy team utilizes a verified voter question-and-answer matrix. (Fictional example transcripts below.)</p>
+                    <h3>Core Q&A Transcripts</h3>
+                    <p><strong>Q: Congressional Stock Trading</strong><br><em>Candidate Narrative:</em> Highlights a proposed Senate push to ban members of Congress and their families from trading stocks and cryptocurrency, forcing assets into independent blind trusts, drawing on the candidate's background in public accountability oversight.</p>
+                    <p><strong>Q: Skyrocketing Insurance Premiums</strong><br><em>Candidate Narrative:</em> Addresses the 2026 health insurance premium spike directly, acknowledging the surge hitting exchange plans due to expired federal tax credits, and contrasts this with the candidate's bipartisan work to expand the medical workforce via the fictional Rural Health Access Act.</p>
+                </section>
+
+                <!-- Section 12 -->
+                <section id="sec12">
+                    <h2>12. Checkpoint Physical Asset Procurement Checklist</h2>
+                    <p>To standardize the physical setup of Security Screening Checkpoints across multi-state rail terminals, procurement officers utilize this validated tracking checklist for high-throughput screening assets and crowd fencing.</p>
+                    <h3>Portable Walk-Through Metal Detectors (WTMD)</h3>
+                    <ul>
+                        <li><strong>Metal Defender Collapse WTMD:</strong> Foldable lightweight construction featuring an integrated 16-hour battery lifecycle optimized for temporary entryway setup (~\$4,350USD).</li>
+                        <li><strong>Fisher Research M-Scope 110:</strong> Heavy-duty ABS Polycarbonate material, total weight of 85 lbs, engineered with 3 independent pinpoint sensor zones and a 40-hour rechargeable battery array (~\$4,950USD).</li>
+                        <li><strong>ULINE Walk-Through Metal Detector:</strong> 5-minute setup requires zero tools; features a 40-hour runtime on 12V batteries, 3 sensor zones with bright LED indicators, and 100 micro-sensitivity settings (~\$4,950USD).</li>
+                    </ul>
+                </section>
+
+                <!-- Section 13 -->
+                <section id="sec13">
+                    <h2>13. Town-Hall Crisis Communications Framework</h2>
+                    <p>Placing a high-profile candidate in unscripted, high-exposure environments introduces the risk of coordinated shouting matches or hostile hecklers. To protect the candidate's professional standing, the team adheres to a rigid, five-phase structural crisis management playbook.</p>
+                    <pre>
+[Phase 1: Preparedness] ---> [Phase 2: Signal Detection] ---> [Phase 3: Containment]
+                                                                        |
+[Phase 5: Post-Event Learning] <--- [Phase 4: System Recovery] <--------+
+                    </pre>
+                    <p>During Phase 3 (Dialogue Containment), the candidate sets clear boundaries calmly: <em>"I hear your passion on this issue, but let's ensure this remains a space for productive discussion so we can respect the flow of this session."</em> If disruptions continue, the presiding campaign officer executes Phase 4, triggering a structured warning protocol before initiating coordinated law enforcement channels for safe removal.</p>
+                </section>
+
+                <!-- Section 14 -->
+                <section id="sec14">
+                    <h2>14. Onboard Medical Emergency Staffing Manifest & Local Transit Links</h2>
+                    <p>To ensure immediate response capability during transit segments, the campaign institutes an onboard medical emergency manifest. This framework aligns directly with federal safety requirements, which mandate defined employee roles, situational awareness training, and explicit coordination with regional emergency response organizations across local county transit lines.</p>
+                    <h3>Standard Memory-Aid Response Checklist</h3>
+                    <ol>
+                        <li><strong>Immediate Assessment & Notification:</strong> The nearest staff member quickly evaluates the individual, notes the exact railcar number, and alerts the Communications Liaison by radio.</li>
+                        <li><strong>Control Center Dispatch:</strong> The Liaison immediately contacts the rail control center dispatcher to communicate the exact location, nature of the illness, and current speed of the consist.</li>
+                        <li><strong>Local County Interlock Alignment:</strong> The control center maps the train's trajectory against regional coordinates, alerting county first responders to establish an interception point at the nearest upcoming passenger terminal.</li>
+                    </ol>
+                </section>
+
+                <!-- Section 15 -->
+                <section id="sec15">
+                    <h2>15. Bipartisan Co-Sponsorship Outreach Guide</h2>
+                    <p>When regional mayors, county executives, and state legislators board the campaign train during the Stage 2 Mid-Atlantic legs, the political advance team deploys a structured bipartisan outreach framework to leverage shared regional priorities like local infrastructure funding.</p>
+                    <div class="table-responsive">
+                        <table aria-label="Bipartisan Infrastructure Outreach Tracker">
+                            <thead>
+                                <tr>
+                                    <th>Boarding Vector Place</th>
+                                    <th>Target Official Segment</th>
+                                    <th>Core Bipartisan Priority Pitch</th>
+                                    <th>Concrete Legislative Ask</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr><td>Pittsburgh Union Station</td><td>Western PA Mayors & Transit Directors</td><td>Upgrading regional clean energy manufacturing corridors and logistics lines.</td><td>Co-sign the emergency transit supplemental funding request letter.</td></tr>
+                                <tr><td>Harrisburg Amtrak Station</td><td>Central PA County Commissioners & Health Leads</td><td>Mitigating the 2026 health exchange spikes and rural physician shortages.</td><td>Jointly sponsor a regional healthcare workforce accessibility training summit.</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </section>
+
+                <!-- Section 16 -->
+                <section id="sec16">
+                    <h2>16. Dining Car Catering & Supply Manifest</h2>
+                    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 16px; margin: 24px 0;">
+                        <div style="border-radius: 8px; overflow: hidden; border: 1px solid var(--border-color);">
+                            <img src="https://images.unsplash.com/photo-1524053416559-e97f3122abac?fm=jpg&q=60&w=600&auto=format&fit=crop" alt="First class train catering presentation setup" style="width: 100%; height: 200px; object-fit: cover; display: block;">
+                            <div style="padding: 10px; font-size: 0.85rem; background-color: var(--table-header); color: var(--text-muted);">Catering Standard: High-End Service Manifest Visual</div>
+                        </div>
+                        <div style="border-radius: 8px; overflow: hidden; border: 1px solid var(--border-color);">
+                            <img src="https://images.unsplash.com/photo-1680170684273-fcc06af4014a?fm=jpg&q=60&w=600&auto=format&fit=crop" alt="Insulated catering transport setups inside train car" style="width: 100%; height: 200px; object-fit: cover; display: block;">
+                            <div style="padding: 10px; font-size: 0.85rem; background-color: var(--table-header); color: var(--text-muted);">Galley Operations: Off-Site Supply Transport Modules</div>
+                        </div>
+                    </div>
+                    <p>To sustain a multi-day whistle-stop tour delegation, the mobile culinary team operates under strict federal health regulations which prohibit rail personnel from handling, heating, or refrigerating personal food or beverage items. All meals served in the dining car must be prepared in advance by certified off-site commercial kitchen facilities, shipped in insulated transport carriers, and carefully monitored using precise onboard inventory checklists.</p>
+                </section>
+
+                <!-- Section 17 -->
+                <section id="sec17">
+                    <h2>17. Post-Event Regional Media Tracking Matrix</h2>
+                    <p>To evaluate the political efficacy of each whistle-stop corridor arrival, the communications department implements a data-driven media tracking architecture monitoring geographic distribution, public sentiment shifts, and share-of-voice data in real time across a Four-Tier Communication Evaluation Architecture (Activity Outputs, Interim Earned Outcomes, Policy Goal Benchmarks, and Community Impact Metrics).</p>
+                    <p>Communications coordinators populate custom software dashboards to track the localized resonance of individual tour legs, referencing frameworks detailed in the <a href="https://luminafoundation.org" target="_blank">Lumina Foundation Communications Evaluation Guide</a>.</p>
+                </section>
+
+                <!-- Section 18 -->
+                <section id="sec18">
+                    <h2>18. Multi-State Campaign Compliance & Corporate PAC Policy</h2>
+                    <p>In this fictional scenario, the campaign adheres to a strict anti-corruption finance platform that declines corporate influence, refusing financial contributions from corporate Political Action Committees (PACs) or federal lobbyists, mirroring the candidate's sponsorship of a fictional Public Trust Act.</p>
+                    <h3>2025–2026 Federal Contribution Thresholds</h3>
+                    <ul>
+                        <li><strong>Individual Contributions:</strong> Capped at exactly \$3,500 per election to a federal candidate committee (\$7,000 aggregate maximum per full cycle across separate primary and general periods).</li>
+                        <li><strong>Qualified Multicandidate PACs:</strong> Permitted to contribute a maximum of \$5,000 per individual election to a candidate's fund.</li>
+                        <li><strong>Cash Handling Boundaries:</strong> Anonymous cash contributions are legally capped at \$50, and any standard cash gift from a known individual source cannot exceed \$100 total toward a federal contest.</li>
+                    </ul>
+                </section>
+
+                <!-- Section 19 -->
+                <section id="sec19">
+                    <h2>19. Train Mobile Satellite Uplink & Network Specifications</h2>
+                    <p>To guarantee that real-time video edits from the press car hit national networks instantly during high-speed transit segments, the train consist relies on a ruggedized, high-throughput communication infrastructure including a roof-mounted Eutelsat OneWeb Low Earth Orbit satellite layer interfacing with a <strong>Kymeta Hawk u8 Land Mobility Terminal</strong> (~\$19,995USD) built with an electronically steered holographic beamforming array to nullify track vibration.</p>
+                    <div style="margin: 24px 0; border-radius: 8px; overflow: hidden; border: 1px solid var(--border-color);">
+                        <img src="https://images.unsplash.com/photo-1721637285624-496b3d708d88?fm=jpg&q=60&w=720&auto=format&fit=crop" alt="High-throughput mobile satellite tracking array dish" style="width: 100%; height: 250px; object-fit: cover; display: block;">
+                        <div style="padding: 10px; font-size: 0.85rem; background-color: var(--table-header); color: var(--text-muted);">Hardware Baseline: Low Earth Orbit (LEO) Holographic Beamforming Dish Array</div>
+                    </div>
+                    <p>Bandwidth is aggregated inside coaches via industrial, rail-certified routers (e.g. Pepwave MAX HD4 assemblies) featuring EN 50155 transit certifications coupled with a <strong>6-in-1 Railroad Train Antenna</strong> (~\$573USD) to support secure multi-WAN link bonding over adjacent cellular networks.</p>
+                </section>
+
+                <!-- Section 20 -->
+                <section id="sec20">
+                    <h2>20. Depot Traffic Detouring & Vehicle Parking Blueprint</h2>
+                    <p>To prevent severe vehicular congestion from paralyzing active multi-modal transport lines during high-exposure depot rallies, the logistics team implements a rigorous, site-specific traffic management plan (TMP) establishing designated drop-off/loading zones for rideshares away from primary pedestrian pathways, while separating pedestrian paths using standard high-visibility post-mounted signs and cones.</p>
+                    <p>Logistics engineers reference complete travel demand framework parameters directly via the <a href="https://dot.gov" target="_blank">FHWA Special Events Flow Manual</a>.</p>
+                </section>
+
+                <!-- Section 21 -->
+                <section id="sec21">
+                    <h2>21. Onboard Recording Cabin Acoustic Configuration Guide</h2>
+                    <p>To ensure the candidate can record clean, broadcast-grade audio packages or conduct remote briefings while the train consist is moving at high speeds, the engineering team installs specialized multi-layer sound insulation layouts including soundproofing sheets such as <strong>CelluZorbe Cellulose Acoustic Panels</strong> (~\$32.95USD per 1" panel) and automotive-grade backing layers like the <strong>HushMat Silencer Megabond Bulk Roll</strong> to absorb high-frequency airborne noise.</p>
+                </section>
+
+                <!-- Section 22 -->
+                <section id="sec22">
+                    <h2>22. Onboard Media Workstation Technology Inventory Checklist</h2>
+                    <p>To maintain continuous data logging and keep network infrastructure organized within the traveling digital studio, IT administrators structure the workstation inventory sheet with precise fields tracking portable live streaming components:</p>
+                    <ul>
+                        <li><strong>YoloBox Mini Encoder & Monitor:</strong> 5.5-inch LCD touchscreen supporting 1080p60 resolution output and H.264 video processing over Wi-Fi, Ethernet, and LTE (~\$699USD).</li>
+                        <li><strong>YoloBox Extreme Multi-Cam System:</strong> 11.2-inch OLED touchscreen driven by a Qualcomm Snapdragon CPU, featuring 8 HDMI inputs and supporting up to 4K60 streaming (~\$2,249USD).</li>
+                        <li><strong>Teradek Prism Mobile 857 Encoder:</strong> Rugged milled aluminum chassis featuring integrated Sierra Wireless dual LTE internal modems with high-gain antennas supporting 4K60 HDR HEVC video bonding (~\$5,490USD).</li>
+                    </ul>
+                </section>
+
+                <!-- Section 23 -->
+                <section id="sec23">
+                    <h2>23. State-by-State Voter Registration Compliance Guide</h2>
+                    <p>Field teams operating voter registration drives along public station drop-off perimeters must strictly comply with varying state laws to protect the integrity of the campaign's grassroots mobilization efforts.</p>
+                    <div class="table-responsive">
+                        <table aria-label="Multi-State Voter Registration Rules Comparison">
+                            <thead>
+                                <tr>
+                                    <th>Target State Track</th>
+                                    <th>Statutory Age & Residency Limits</th>
+                                    <th>Individual ID & Verification Fields</th>
+                                    <th>Drive Handling & Document Deadlines</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr><td>Georgia (GA)</td><td>17.5 years old to register (18 to vote). Must be a county resident.</td><td>Last 4 digits of SSN or valid GA Driver's License number.</td><td>Satisfactory evidence of U.S. citizenship required for processing.</td></tr>
+                                <tr><td>Pennsylvania (PA)</td><td>U.S. citizen for 1 month, resident of district for 30 days, age 18.</td><td>Requires PA Driver's License or last 4 digits of SSN.</td><td>Applications must be received 15 days before election (Oct 19, 2026 deadline).</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </section>
+
+                <!-- Section 24 -->
+                <section id="sec24">
+                    <h2>24. Onboard Acoustic Telemetry Calibration Guide</h2>
+                    <p>To ensure that the campaign's private consist monitors track infrastructure integrity in real time while traveling over high-speed mainlines, technical crews implement standard hardware calibration and telemetry filtering protocols. Engineering teams utilize an Extended Kalman Filter (EKF) as the core state observer, processing inputs from multi-axis accelerometers to filter background rail noises from true structural transverse anomalies.</p>
+                </section>
+
+                <!-- Section 25 -->
+                <section id="sec25">
+                    <h2>25. Municipal Sound Projection & Public Address Permit Tracker</h2>
+                    <p>To avoid statutory code violations and minimize neighborhood friction during high-volume platform rallies across Stage 3 stops, advance logistics staff operate under strict municipal noise control guidelines:</p>
+                    <ul>
+                        <li><strong>Detroit Amtrak Station:</strong> Under Chapter 10-5, operating noise amplifying instruments that disturb public peace is a nuisance. Amplified sound in vehicles cannot be plainly audible more than 10 feet away. Violations carry a maximum fine of \$500 or 90 days imprisonment.</li>
+                        <li><strong>Ann Arbor Amtrak Station:</strong> Chapter 119 Noise Control enforces a strict ban on sound amplifiers between 10:00 PM and 7:00 AM if audible beyond property lines. Fines are capped at \$500 per individual offense.</li>
+                    </ul>
+                    <div style="margin: 24px 0; border-radius: 8px; overflow: hidden; border: 1px solid var(--border-color);">
+                        <img src="https://placehold.co/720x300/1c1c1e/ffff00?text=Municipal+Sound+Boundary+Decibel+Map" alt="Stage 3 Decibel Overlap Boundaries Chart" style="width: 100%; height: auto; display: block;">
+                    </div>
+                </section>
+
+                <!-- Section 26 -->
+                <section id="sec26">
+                    <h2>26. Onboard Wireless Network & Connectivity Cybersecurity Playbook</h2>
+                    <p>To insulate the campaign's communication infrastructure from remote intrusion, the technical team deploys a defensive playbook aligned with the freshly finalized <strong>NIST IR 8576 Transit Cybersecurity Framework Community Profile</strong> released on August 3, 2026. The network enforces strict Zero-Trust virtual local area network (VLAN) segmentation, deactivates remote WAN side entries on cell routing units, and requires the candidate and surrogates to utilize physical multi-factor hardware tokens (such as Google Titan keys) instead of vulnerable unencrypted SMS verification lines.</p>
+                </section>
+            </article>
+        </main>
+    </div>
+
+    <!-- Floating Tool Suite Integration Block -->
+    <div class="floating-widget-container">
+        <button class="widget-trigger-btn" id="widgetTrigger" onclick="toggleWidget()" aria-haspopup="true" aria-expanded="false">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="vertical-align: middle;"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+            <span>Search & AI Assistant</span>
+        </button>
+
+        <div class="widget-window" id="widgetWindow">
+            <div class="widget-header">
+                <div class="widget-title">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path></svg>
+                    Campaign Intelligence Suite
+                </div>
+                <button class="widget-close-btn" onclick="toggleWidget()" aria-label="Close widget window">&times;</button>
+            </div>
+
+            <div class="widget-tabs">
+                <button class="widget-tab active" id="tab-search" onclick="switchTab('search')">In-Doc Search</button>
+                <button class="widget-tab" id="tab-ai" onclick="switchTab('ai')">AI Copilot</button>
+            </div>
+
+            <div class="widget-body">
+                <!-- Search Tool Panel Frame -->
+                <div class="widget-panel active" id="panel-search">
+                    <div class="search-box-wrapper">
+                        <input type="text" id="docSearchInput" class="widget-input" placeholder="Search blueprint words..." onkeyup="handleSearchKey(event)">
+                        <button class="btn-widget-action" onclick="executeDocumentSearch()">Find</button>
+                    </div>
+                    <div id="searchFeedback" class="search-results-feedback">Type a term above to scan the blueprint structure.</div>
+                </div>
+
+                <!-- AI Copilot Panel Frame -->
+                <div class="widget-panel" id="panel-ai">
+                    <div class="chat-history" id="chatHistory">
+                        <div class="chat-message ai">Hello! I am your onboard campaign assistant. Ask me anything about the Whistle-Stop Tour blueprint, costs, or logistics.</div>
+                    </div>
+                    <div class="chat-input-wrapper">
+                        <input type="text" id="aiChatInput" class="widget-input" placeholder="Ask about tour schedules, budgets..." onkeyup="handleChatKey(event)">
+                        <button class="btn-widget-action" onclick="executeAiChatQuery()">Send</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Back to Top Trigger Button -->
+    <button class="btn-top" id="backToTop" onclick="scrollToTop()" aria-label="Back to top of document">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="19" x2="12" y2="5"></line><polyline points="5 12 12 5 19 12"></polyline></svg>
+    </button>
+
+    <!-- Interactive Workspace Control Scripts -->
+    <script>
+        // Custom Alert Engine replacing window.alert to strictly abide guardrails
+        function showNotification(message) {
+            const container = document.getElementById('appAlert');
+            container.textContent = message;
+            container.classList.add('visible');
+            setTimeout(() => {
+                container.classList.remove('visible');
+            }, 3500);
+        }
+
+        // Theme Management Engine
+        function setTheme(themeName) {
+            document.documentElement.setAttribute('data-theme', themeName);
+            document.querySelectorAll('[id^="theme-"]').forEach(btn => btn.classList.remove('active'));
+            document.querySelectorAll('[id^="theme-"]').forEach(btn => btn.setAttribute('aria-pressed', 'false'));
+
+            if(themeName === 'light') { document.getElementById('theme-light').classList.add('active'); document.getElementById('theme-light').setAttribute('aria-pressed', 'true'); }
+            if(themeName === 'dark') { document.getElementById('theme-dark').classList.add('active'); document.getElementById('theme-dark').setAttribute('aria-pressed', 'true'); }
+            if(themeName === 'high-contrast') { document.getElementById('theme-hc').classList.add('active'); document.getElementById('theme-hc').setAttribute('aria-pressed', 'true'); }
+        }
+
+        // Font Style Switching Engine
+        function setFont(fontStyle) {
+            document.documentElement.removeAttribute('data-font');
+            document.querySelectorAll('[id^="font-"]').forEach(btn => btn.classList.remove('active'));
+            document.querySelectorAll('[id^="font-"]').forEach(btn => btn.setAttribute('aria-pressed', 'false'));
+
+            if(fontStyle !== 'sans') {
+                document.documentElement.setAttribute('data-font', fontStyle);
+            }
+            if(fontStyle === 'sans') { document.getElementById('font-sans').classList.add('active'); document.getElementById('font-sans').setAttribute('aria-pressed', 'true'); }
+            if(fontStyle === 'serif') { document.getElementById('font-serif').classList.add('active'); document.getElementById('font-serif').setAttribute('aria-pressed', 'true'); }
+            if(fontStyle === 'dyslexic') { document.getElementById('font-dys').classList.add('active'); document.getElementById('font-dys').setAttribute('aria-pressed', 'true'); }
+        }
+
+        // Font Size Adjuster Engine
+        let currentScale = 0;
+        function adjustFontSize(direction) {
+            if(direction === 0) {
+                currentScale = 0;
+            } else {
+                currentScale += direction;
+                if(currentScale < -2) currentScale = -2;
+                if(currentScale > 4) currentScale = 4;
+            }
+            const newSize = 16 + (currentScale * 2);
+            document.documentElement.style.setProperty('--font-size-base', newSize + 'px');
+        }
+
+        // Scroll and Sidebar Highlighting Tracker
+        const contentContainer = document.querySelector('.content-container');
+        const sections = document.querySelectorAll('section');
+        const navLinks = document.querySelectorAll('.nav-link');
+        const backToTopBtn = document.getElementById('backToTop');
+
+        contentContainer.addEventListener('scroll', () => {
+            let currentActive = "";
+            sections.forEach(section => {
+                const sectionTop = section.offsetTop;
+                if (contentContainer.scrollTop >= sectionTop - 120) {
+                    currentActive = section.getAttribute('id');
+                }
+            });
+
+            navLinks.forEach(link => {
+                link.classList.remove('active');
+                if (link.getAttribute('href') === `#${currentActive}`) {
+                    link.classList.add('active');
+                }
+            });
+
+            if (contentContainer.scrollTop > 400) {
+                backToTopBtn.classList.add('visible');
+            } else {
+                backToTopBtn.classList.remove('visible');
+            }
+        });
+
+        function scrollToTop() {
+            contentContainer.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        // Smooth Scrolling Intercept for Sidebar Items
+        navLinks.forEach(link => {
+            link.addEventListener('click', function(e) {
+                e.preventDefault();
+                const targetId = this.getAttribute('href');
+                const targetSection = document.querySelector(targetId);
+                if (targetSection) {
+                    contentContainer.scrollTo({
+                        top: targetSection.offsetTop - 80,
+                        behavior: 'smooth'
+                    });
+                }
+            });
+        });
+
+        // Floating Integrated Tools Window Suite Logics
+        function toggleWidget() {
+            const windowEl = document.getElementById('widgetWindow');
+            const triggerEl = document.getElementById('widgetTrigger');
+            const isOpen = windowEl.classList.toggle('open');
+            triggerEl.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
+        }
+
+        function switchTab(tabId) {
+            document.querySelectorAll('.widget-tab').forEach(t => t.classList.remove('active'));
+            document.querySelectorAll('.widget-panel').forEach(p => p.classList.remove('active'));
+
+            document.getElementById('tab-' + tabId).classList.add('active');
+            document.getElementById('panel-' + tabId).classList.add('active');
+        }
+
+        // Native Document Keyword Search Engine
+        let lastSearchQuery = "";
+        function handleSearchKey(e) {
+            if (e.key === 'Enter') executeDocumentSearch();
+        }
+
+        function executeDocumentSearch() {
+            const inputVal = document.getElementById('docSearchInput').value.trim();
+            const feedback = document.getElementById('searchFeedback');
+            const article = document.getElementById('blueprint-article');
+
+            // Clean out old selection nodes to keep system fluid
+            removeSearchHighlights(article);
+
+            if (!inputVal) {
+                feedback.textContent = "Please enter a valid term to search.";
+                return;
+            }
+
+            lastSearchQuery = inputVal;
+            const regex = new RegExp(`(${escapeRegExp(inputVal)})`, 'gi');
+            let matchCount = 0;
+
+            // Deep text traversal structure mapping
+            const walk = document.createTreeWalker(article, NodeFilter.SHOW_TEXT, null, false);
+            let textNode;
+            const nodesToReplace = [];
+
+            while (textNode = walk.nextNode()) {
+                if (textNode.parentNode.tagName !== 'SCRIPT' && textNode.parentNode.tagName !== 'STYLE' && textNode.textContent.match(regex)) {
+                    nodesToReplace.push(textNode);
+                }
+            }
+
+            nodesToReplace.forEach(node => {
+                const parent = node.parentNode;
+                const text = node.textContent;
+                const tempDiv = document.createElement('div');
+                tempDiv.innerHTML = text.replace(regex, '<span class="search-highlight">$1</span>');
+
+                while (tempDiv.firstChild) {
+                    matchCount++;
+                    parent.insertBefore(tempDiv.firstChild, node);
+                }
+                parent.removeChild(node);
+            });
+
+            if (matchCount > 0) {
+                feedback.textContent = `Found ${matchCount} matches. Highlights applied throughout the document view.`;
+                const firstMatch = document.querySelector('.search-highlight');
+                if (firstMatch) {
+                    contentContainer.scrollTo({
+                        top: firstMatch.offsetTop - 140,
+                        behavior: 'smooth'
+                    });
+                }
+            } else {
+                feedback.textContent = "No direct structural matches discovered.";
+                showNotification("No results found for your search term.");
+            }
+        }
+
+        function removeSearchHighlights(root) {
+            const highlights = root.querySelectorAll('.search-highlight');
+            highlights.forEach(span => {
+                const parent = span.parentNode;
+                parent.replaceChild(document.createTextNode(span.textContent), span);
+                parent.normalize();
+            });
+        }
+
+        function escapeRegExp(string) {
+            return string.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+        }
+
+        // Onboard Simulated Assistant Query Logic System
+        function handleChatKey(e) {
+            if (e.key === 'Enter') executeAiChatQuery();
+        }
+
+        function executeAiChatQuery() {
+            const inputEl = document.getElementById('aiChatInput');
+            const queryText = inputEl.value.trim();
+            if (!queryText) return;
+
+            const history = document.getElementById('chatHistory');
+
+            // Append User Block
+            const userMsg = document.createElement('div');
+            userMsg.className = 'chat-message user';
+            userMsg.textContent = queryText;
+            history.appendChild(userMsg);
+            inputEl.value = "";
+            history.scrollTop = history.scrollHeight;
+
+            // Generate contextual simulation output
+            setTimeout(() => {
+                const aiMsg = document.createElement('div');
+                aiMsg.className = 'chat-message ai';
+                aiMsg.textContent = generateMockResponse(queryText.toLowerCase());
+                history.appendChild(aiMsg);
+                history.scrollTop = history.scrollHeight;
+            }, 750);
+        }
+
+        function generateMockResponse(text) {
+            if (text.includes('cost') || text.includes('price') || text.includes('budget') || text.includes('amtrak')) {
+                return "According to Section 2 of the blueprint, Amtrak movements feature a base mileage rate of $4.72 per mile, an attach/detach move fee of $1,200, and a daily locomotive charge of $2,513.";
+            }
+            if (text.includes('security') || text.includes('safest') || text.includes('risk')) {
+                return "Section 3 outlines that advance-security configurations incorporate sterile platform zones, sightline review, and overwatch positioning coordinated with the on-site incident commander.";
+            }
+            if (text.includes('route') || text.includes('stage') || text.includes('stop') || text.includes('cities')) {
+                return "The campaign layout consists of 3 distinct corridors: Stage 1 tracks the Southeast Crescent line, Stage 2 commands the Pennsylvanian vector, and Stage 3 controls the Industrial Midwest Wolverine network.";
+            }
+            if (text.includes('cyber') || text.includes('wifi') || text.includes('network') || text.includes('hacking')) {
+                return "As verified in Section 26, the network structure deploys Zero-Trust VLAN isolation, locks router admin boundaries down exclusively to local LAN panels, and enforces physical multi-factor tokens.";
+            }
+            return "I have flagged that topic for the field intelligence coordinator. You can quickly isolate terms by tracking keywords inside the In-Doc Search frame.";
+        }
+    </script>
+</body>
+</html>
